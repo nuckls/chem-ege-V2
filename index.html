@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ХимСправочник ЕГЭ — Учебное пособие и Таблица Менделеева</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="logo" onclick="showMainSection('home')">
+        <span class="logo-mark">H₂O</span>
+        <span class="logo-text">ХимСправочник <em>ЕГЭ</em></span>
+      </a>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-sec="home" onclick="showMainSection('home')">Главная и Таблица</button>
+        <button class="nav-btn" data-sec="book" onclick="showMainSection('book')">Учебник (Главы)</button>
+        <button class="nav-btn" data-sec="tests" onclick="showMainSection('tests')">Тесты</button>
+        <button class="nav-btn" data-sec="mock" onclick="showMainSection('mock')">Пробники ЕГЭ (№1–34)</button>
+        <button id="navProfileBadge" class="nav-btn" data-sec="diary" onclick="showMainSection('diary')">📓 Дневник и Вход</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- РАЗДЕЛ 1: ГЛАВНАЯ + ИНТЕРАКТИВНАЯ ТАБЛИЦА МЕНДЕЛЕЕВА -->
+    <section id="sec-home" class="page-section">
+      <div class="hero-editorial">
+        <div class="hero-copy">
+          <div class="kicker">Академическое пособие по стандартам ФИПИ</div>
+          <h1>Системная подготовка к ЕГЭ по химии</h1>
+          <p>Структурированный курс от строения атома до сложных расчётных задач. Каждый параграф снабжён схемами, проверочным тестом и разбором типичных ловушек экзамена.</p>
+          <div class="hero-actions">
+            <button class="btn-solid" onclick="showMainSection('book')">Открыть оглавление учебника</button>
+            <a href="#ptable-anchor" class="btn-ghost">Перейти к Таблице Менделеева ↓</a>
+          </div>
+        </div>
+        <div class="hero-note">
+          <div class="note-header">Справка • Задания №1–3</div>
+          <p><strong>Провал электрона</strong> в основном состоянии наблюдается у <code>Cr</code> (3d⁵4s¹), <code>Cu</code> (3d¹⁰4s¹), <code>Mo</code> (4d⁵5s¹), <code>Ag</code> (4d¹⁰5s¹), <code>Au</code> (5d¹⁰6s¹).</p>
+          <p class="note-sub">Нажмите на любой элемент в таблице ниже, чтобы открыть его карточку, электронную формулу и историю открытия.</p>
+        </div>
+      </div>
+
+            <div id="ptable-anchor" class="ptable-wrapper">
+        <div class="ptable-header">
+          <div>
+            <h2>Периодическая система химических элементов Д. И. Менделеева</h2>
+            <p class="muted">Кликните по ячейке элемента, чтобы изучить его свойства, степени окисления и историю открытия</p>
+            <div class="ptable-legend" style="margin-top:10px;">
+              <span class="leg-item"><i class="dot s-block"></i>s-элементы</span>
+              <span class="leg-item"><i class="dot p-block"></i>p-элементы</span>
+              <span class="leg-item"><i class="dot d-block"></i>d-элементы</span>
+              <span class="leg-item"><i class="dot f-block"></i>f-элементы</span>
+            </div>
+        <div class="ptable-scroll">
+          <div id="ptableGrid" class="ptable-grid"></div>
+        </div>
+
+        <div class="home-diary-box">
+          <div class="home-diary-head">
+            <h3>📓 Последние результаты из дневника</h3>
+            <button class="btn-ghost" style="padding:6px 12px;font-size:0.85rem;" onclick="showMainSection('diary')">Открыть весь дневник ➔</button>
+          </div>
+          <div id="homeDiaryRecent"></div>
+        </div>
+      </div>
+
+        <div class="ptable-scroll">
+          <div id="ptableGrid" class="ptable-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: УЧЕБНИК -->
+    <section id="sec-book" class="page-section hidden">
+      <div class="book-layout">
+        <aside class="toc-panel">
+          <div class="toc-header">
+            <span>Оглавление</span>
+            <span id="tocProgress" class="toc-progress-badge">0 / 0</span>
+          </div>
+          <div id="bookTOC"></div>
+        </aside>
+        <div id="bookReader" class="reader-card"></div>
+      </div>
+    </section>
+
+          <!-- РАЗДЕЛ 3: БЫСТРЫЕ ТРЕНИРОВОЧНЫЕ ТЕСТЫ (БЕЗ ДНЕВНИКА) -->
+    <section id="sec-tests" class="page-section hidden">
+      <div class="exam-topbar">
+        <div>
+          <div class="kicker" style="margin-bottom:2px;">Тренировка по заданиям</div>
+          <h2 style="font-size:1.45rem;">Тренировочные тесты по химии</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-ghost" onclick="runQuickTest('random')">🎲 Случайные 15</button>
+          <button class="btn-ghost" onclick="runQuickTest('part1')">Общая и неорганика</button>
+          <button class="btn-ghost" onclick="runQuickTest('part2')">Органика и расчёты</button>
+        </div>
+      </div>
+
+      <div id="quickTestBox"></div>
+
+      <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <button class="btn-solid" onclick="checkQuickTest()">Проверить тест</button>
+        <span id="quickTestScore" style="font-weight:700;color:var(--cobalt);">Не проверено</span>
+      </div>
+    </section>
+    <!-- РАЗДЕЛ 4: ПОЛНЫЕ ПРОБНИКИ ЕГЭ (№1–34) + ДНЕВНИК РЕЗУЛЬТАТОВ -->
+    <section id="sec-mock" class="page-section hidden">
+      <div class="exam-topbar">
+        <div>
+          <div class="kicker" style="margin-bottom:2px;">Полный экзамен • Все задания №1–34</div>
+          <h2 id="mockVariantTitle" style="font-size:1.45rem;">Полный пробник ЕГЭ №1 (Задания №1–34)</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span id="mockTimerDisplay" class="exam-timer-pill">⏱ 00:00</span>
+          <button class="btn-ghost" onclick="generateFullMockVariant()">↻ Новый пробник ЕГЭ</button>
+        </div>
+      </div>
+
+      <div id="mockSavePrompt" class="save-prompt-card hidden">
+        <div>
+          <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--amber);">Пробник проверен (оцените 2-ю часть по критериям ниже)</div>
+          <div id="mockResultSummary" style="font-size:1.05rem;font-weight:700;margin-top:4px;"></div>
+          <p class="muted" style="margin-top:2px;">Сохранить этот результат в Дневник прогресса?</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-solid" onclick="saveMockToDiary()">Сохранить в дневник</button>
+          <button class="btn-ghost" onclick="skipMockSave()">Не сохранять</button>
+        </div>
+      </div>
+
+      <div id="mockQuestionsBox"></div>
+
+      <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <button id="finishMockBtn" class="btn-solid" onclick="finishFullMock()">Завершить пробник и открыть критерии 2-й части</button>
+        <button class="btn-ghost" onclick="generateFullMockVariant()">Сгенерировать следующий пробник ➔</button>
+      </div>
+    </section>
+      <!-- РАЗДЕЛ 5: ДНЕВНИК РЕЗУЛЬТАТОВ И АККАУНТ УЧЕНИКА -->
+    <section id="sec-diary" class="page-section hidden">
+      <div style="margin-top:24px;">
+        <div id="profileBox" class="profile-card" style="max-width:560px;"></div>
+      </div>
+
+      <div class="diary-card">
+        <h3>📓 Полный дневник результатов пробников ЕГЭ</h3>
+        <p class="muted">Нажмите «Открыть разбор» напротив любой попытки, чтобы посмотреть свои ответы и разобрать ошибки.</p>
+        <div id="mockDiaryContainer" style="overflow-x:auto;"></div>
+      </div>
+    </section>
+</main>
+  <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ ЭЛЕМЕНТА -->
+  <div id="elementModal" class="modal-backdrop hidden" onclick="closeElementModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeElementModal()">✕</button>
+      <div id="elementDetail"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      ХимСправочник ЕГЭ — Учебное пособие по общей, неорганической и органической химии.
+    </div>
+  </footer>
+    <script src="elements.js"></script>
+  <script src="book_engine.js"></script>
+  <script src="book_ch1_2.js"></script>
+  <script src="book_ch3_4.js"></script>
+  <script src="exam_bank.js"></script>
+  <script src="tests_engine.js"></script>
+  <script src="mock_part2.js"></script>
+  <script src="mock_engine.js"></script>
+  <script src="https://gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="profile_engine.js"></script>
+  <script>
+    if (window.BOOK_DATA && window.BOOK_DATA.length) {
+      openBookLesson(0, 0, 0);
+    }
+  </script>
+</body>
+</html>
